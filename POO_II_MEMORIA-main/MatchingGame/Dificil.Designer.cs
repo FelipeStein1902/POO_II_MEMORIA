@@ -75,7 +75,8 @@
             toolStripMenuItem2 = new ToolStripMenuItem();
             newGameToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
-            Back_button = new Button();
+            retornarToolStripMenuItem = new ToolStripMenuItem();
+            ajudaToolStripMenuItem = new ToolStripMenuItem();
             tableLayoutPanel1.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -755,7 +756,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { newGameToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { newGameToolStripMenuItem, retornarToolStripMenuItem, ajudaToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(7, 2, 0, 2);
@@ -764,15 +765,19 @@
             menuStrip1.Text = "menuStrip1";
             menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
-            // Back_button
+            // retornarToolStripMenuItem
             // 
-            Back_button.Location = new Point(1065, 0);
-            Back_button.Name = "Back_button";
-            Back_button.Size = new Size(83, 24);
-            Back_button.TabIndex = 3;
-            Back_button.Text = "Retornar";
-            Back_button.UseVisualStyleBackColor = true;
-            Back_button.Click += Back_button_Click;
+            retornarToolStripMenuItem.Name = "retornarToolStripMenuItem";
+            retornarToolStripMenuItem.Size = new Size(64, 20);
+            retornarToolStripMenuItem.Text = "Retornar";
+            retornarToolStripMenuItem.Click += retornarToolStripMenuItem_Click;
+            // 
+            // ajudaToolStripMenuItem
+            // 
+            ajudaToolStripMenuItem.Name = "ajudaToolStripMenuItem";
+            ajudaToolStripMenuItem.Size = new Size(50, 20);
+            ajudaToolStripMenuItem.Text = "Ajuda";
+            ajudaToolStripMenuItem.Click += ajudaToolStripMenuItem_Click;
             // 
             // Dificil
             // 
@@ -780,7 +785,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1152, 717);
-            Controls.Add(Back_button);
             Controls.Add(tableLayoutPanel1);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
@@ -846,6 +850,7 @@
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem newGameToolStripMenuItem;
         private MenuStrip menuStrip1;
-        private Button Back_button;
+        private ToolStripMenuItem retornarToolStripMenuItem;
+        private ToolStripMenuItem ajudaToolStripMenuItem;
     }
 }

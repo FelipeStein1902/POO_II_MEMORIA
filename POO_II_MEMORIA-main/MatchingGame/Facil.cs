@@ -37,6 +37,9 @@ namespace MatchingGame
             movement = 0;
             tableLayoutPanel1.Enabled = true;
 
+            // Reativa o botão de ajuda
+            ajudaToolStripMenuItem.Enabled = true;
+
             // Reinicializa todos os botões
             foreach (Control control in tableLayoutPanel1.Controls)
             {
@@ -137,9 +140,56 @@ namespace MatchingGame
 
         private void Back_button_Click(object sender, EventArgs e)
         {
-           Menu menu = new Menu();
+            Menu menu = new Menu();
             menu.Show();
             this.Close();
         }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void toolStripMenuItem3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void retornarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Menu menu = new Menu();
+            menu.Show();
+            this.Close();
+        }
+
+        private async void ajudaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            foreach (Control control in tableLayoutPanel1.Controls)
+            {
+                if (control is Button button && button.Enabled)
+                {
+                    int buttonNo = int.Parse(button.Name.Substring(6));
+                    int indexNo = index[buttonNo - 1];
+                    button.BackgroundImage = pokemon[indexNo];
+                }
+            }
+
+            // Aguarda 1 segundo
+            await Task.Delay(1000);
+
+            // Esconde novamente as cartas não encontradas
+            foreach (Control control in tableLayoutPanel1.Controls)
+            {
+                if (control is Button button && button.Enabled)
+                {
+                    button.BackgroundImage = null;
+                }
+            }
+
+            // Desabilita o botão de ajuda após o uso
+            ajudaToolStripMenuItem.Enabled = false;
+        }
     }
 }
+    
+

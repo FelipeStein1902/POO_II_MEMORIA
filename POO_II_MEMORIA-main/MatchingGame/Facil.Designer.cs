@@ -25,6 +25,8 @@
         {
             menuStrip1 = new MenuStrip();
             newGameToolStripMenuItem = new ToolStripMenuItem();
+            retornarToolStripMenuItem = new ToolStripMenuItem();
+            ajudaToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem3 = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripMenuItem();
             toolStripMenuItem6 = new ToolStripMenuItem();
@@ -44,20 +46,20 @@
             button1 = new Button();
             toolStripMenuItem1 = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripMenuItem();
-            Back_button = new Button();
             menuStrip1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { newGameToolStripMenuItem, toolStripMenuItem3, toolStripMenuItem5, toolStripMenuItem6, toolStripMenuItem7 });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { newGameToolStripMenuItem, retornarToolStripMenuItem, ajudaToolStripMenuItem, toolStripMenuItem3, toolStripMenuItem5, toolStripMenuItem6, toolStripMenuItem7 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(7, 2, 0, 2);
             menuStrip1.Size = new Size(961, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
+            menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // newGameToolStripMenuItem
             // 
@@ -66,10 +68,25 @@
             newGameToolStripMenuItem.Text = "Novo Jogo";
             newGameToolStripMenuItem.Click += newGameToolStripMenuItem_Click;
             // 
+            // retornarToolStripMenuItem
+            // 
+            retornarToolStripMenuItem.Name = "retornarToolStripMenuItem";
+            retornarToolStripMenuItem.Size = new Size(64, 20);
+            retornarToolStripMenuItem.Text = "Retornar";
+            retornarToolStripMenuItem.Click += retornarToolStripMenuItem_Click;
+            // 
+            // ajudaToolStripMenuItem
+            // 
+            ajudaToolStripMenuItem.Name = "ajudaToolStripMenuItem";
+            ajudaToolStripMenuItem.Size = new Size(50, 20);
+            ajudaToolStripMenuItem.Text = "Ajuda";
+            ajudaToolStripMenuItem.Click += ajudaToolStripMenuItem_Click;
+            // 
             // toolStripMenuItem3
             // 
             toolStripMenuItem3.Name = "toolStripMenuItem3";
             toolStripMenuItem3.Size = new Size(12, 20);
+            toolStripMenuItem3.Click += toolStripMenuItem3_Click;
             // 
             // toolStripMenuItem5
             // 
@@ -301,23 +318,12 @@
             toolStripMenuItem2.Name = "toolStripMenuItem2";
             toolStripMenuItem2.Size = new Size(67, 22);
             // 
-            // Back_button
-            // 
-            Back_button.Location = new Point(609, 0);
-            Back_button.Name = "Back_button";
-            Back_button.Size = new Size(89, 24);
-            Back_button.TabIndex = 3;
-            Back_button.Text = "Retornar";
-            Back_button.UseVisualStyleBackColor = true;
-            Back_button.Click += Back_button_Click;
-            // 
             // Facil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(961, 718);
-            Controls.Add(Back_button);
             Controls.Add(tableLayoutPanel1);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
@@ -351,7 +357,6 @@
         private System.Windows.Forms.Button button16;
         private System.Windows.Forms.Button button15;
         private System.Windows.Forms.Button button14;
-        private System.Windows.Forms.Button button13;
         private System.Windows.Forms.Button button12;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Button button10;
@@ -370,6 +375,7 @@
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem toolStripMenuItem6;
         private ToolStripMenuItem toolStripMenuItem7;
-        private Button Back_button;
+        private ToolStripMenuItem retornarToolStripMenuItem;
+        private ToolStripMenuItem ajudaToolStripMenuItem;
     }
 }
